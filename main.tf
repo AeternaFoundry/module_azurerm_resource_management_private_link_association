@@ -5,5 +5,14 @@ resource "azurerm_resource_management_private_link_association" "resource_manage
   public_network_access_enabled       = each.value.public_network_access_enabled
   resource_management_private_link_id = each.value.resource_management_private_link_id
   name                                = each.value.name
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+    }
+  }
 }
 
